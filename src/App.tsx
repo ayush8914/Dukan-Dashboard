@@ -4,15 +4,16 @@ import MainCard from './components/MainCard'
 import RevenuCard from './components/RevenuCard'
 import SideBar from './components/SideBar'
 import { useState } from 'react'
+import TransactionsSesction from './components/TransactionsSesction'
 
 function App() {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
   return (
-    <div className='flex'>
-        <SideBar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
+    <div className='flex bg-white-50'>
+        <SideBar isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
         <div className='w-full'>
-        <AppBar />
+        <AppBar setIsSidebarOpen={setIsSidebarOpen} IsSidebarOpen={isSidebarOpen} />
         <div className='pl-5 pt-5 text-2xl font-semibold'>
           <h1>Overview</h1>
         </div>
@@ -26,7 +27,8 @@ function App() {
             <div>
               <RevenuCard title="Amount Pending" amount="Rs.92,312.00" orders={13}/>
             </div>
-          </div>
+        </div>
+        <TransactionsSesction />
         </div>
     </div>
   )
