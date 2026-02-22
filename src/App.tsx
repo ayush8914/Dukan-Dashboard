@@ -7,7 +7,7 @@ import { useState } from 'react'
 import TransactionsSesction from './components/TransactionsSesction'
 
 function App() {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
     <div className='flex bg-white-50'>
